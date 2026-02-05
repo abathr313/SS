@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>لـ حبيبتي 🌹</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Amiri:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0a0015;
+            --bg-mid: #1a0825;
+            --bg-light: #2d1040;
+            --accent-primary: #ff2e63;
+            --accent-gold: #ffd700;
+            --accent-pink: #ff6b9d;
+            --accent-purple: #c471ed;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+            color: #fff;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255, 46, 99, 0.15), transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(196, 113, 237, 0.12), transparent 55%),
+                radial-gradient(circle at 50% 80%, rgba(255, 107, 157, 0.1), transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(255, 215, 0, 0.08), transparent 45%),
+                linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-mid) 50%, var(--bg-light) 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated gradient overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                    rgba(255, 46, 99, 0.15),
+                    transparent 40%);
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.6), rgba(255, 107, 157, 0.3));
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            animation: float-particle linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh) translateX(var(--drift)) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: min(900px, 95vw);
+            padding: clamp(24px, 4vw, 48px);
+            perspective: 1000px;
+        }
+
+        /* Glass card with premium effect */
+        .card {
+            background: linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.12) 0%,
+                    rgba(255, 255, 255, 0.06) 100%);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 32px;
+            border: 2px solid var(--glass-border);
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.4),
+                0 0 80px rgba(255, 46, 99, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            padding: clamp(32px, 5vw, 64px);
+            text-align: center;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 32px;
+            background: linear-gradient(135deg,
+                    rgba(255, 215, 0, 0.3),
+                    rgba(255, 46, 99, 0.3),
+                    rgba(196, 113, 237, 0.3));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::before {
+            opacity: 0.3;
+        }
+
+        /* Title styling */
+        .title {
+            font-family: 'Amiri', serif;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, var(--accent-gold), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        /* Love message button */
+        .love-message {
+            display: inline-block;
+            margin: 30px 0;
+            padding: 24px 48px;
+            font-family: 'Amiri', serif;
+            font-size: clamp(24px, 3.5vw, 42px);
+            font-weight: 700;
+            background: linear-gradient(135deg,
+                    rgba(255, 46, 99, 0.2),
+                    rgba(196, 113, 237, 0.2));
+            border: 2px solid rgba(255, 46, 99, 0.5);
+            border-radius: 100px;
+            color: #fff;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+            box-shadow:
+                0 8px 32px rgba(255, 46, 99, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .love-message::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                    rgba(255, 215, 0, 0.3),
+                    rgba(255, 46, 99, 0.3));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .love-message:hover {
+            transform: translateY(-4px) scale(1.02);
+            border-color: var(--accent-gold);
+            box-shadow:
+                0 12px 48px rgba(255, 46, 99, 0.5),
+                0 0 60px rgba(255, 215, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .love-message:hover::before {
+            opacity: 1;
+        }
+
+        .love-message:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .love-message span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hint text */
+        .hint {
+            font-size: clamp(14px, 2vw, 18px);
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 16px;
+            font-weight: 400;
+        }
+
+        /* Bouquet Container */
+        .rose-container {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+            filter: drop-shadow(0 30px 80px rgba(255, 46, 99, 0.5));
+            width: 500px;
+            height: 500px;
+        }
+
+        .rose-container.bloom {
+            animation: bouquet-bloom 3.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes bouquet-bloom {
+            0% {
+                transform: translate(-50%, 30%) scale(0) rotate(0deg);
+                opacity: 0;
+                filter: drop-shadow(0 10px 30px rgba(255, 46, 99, 0.3));
+            }
+
+            40% {
+                transform: translate(-50%, -15%) scale(0.6) rotate(5deg);
+                opacity: 0.8;
+                filter: drop-shadow(0 20px 50px rgba(255, 46, 99, 0.5));
+            }
+
+            70% {
+                transform: translate(-50%, -45%) scale(1.15) rotate(-3deg);
+                opacity: 1;
+                filter: drop-shadow(0 35px 90px rgba(255, 46, 99, 0.6));
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+                opacity: 1;
+                filter: drop-shadow(0 30px 80px rgba(255, 46, 99, 0.5));
+            }
+        }
+
+        /* Individual Rose in Bouquet */
+        .bouquet-rose {
+            position: absolute;
+            font-size: 80px;
+            transform-style: preserve-3d;
+            animation: gentle-sway 4s ease-in-out infinite;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
+        }
+
+        @keyframes gentle-sway {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            25% {
+                transform: rotate(2deg) scale(1.02);
+            }
+
+            75% {
+                transform: rotate(-2deg) scale(1.02);
+            }
+        }
+
+        /* Rose positions in bouquet - arranged like a real bouquet */
+        .bouquet-rose:nth-child(1) {
+            left: 50%;
+            top: 25%;
+            transform: translate(-50%, -50%) scale(1.3);
+            z-index: 10;
+            font-size: 90px;
+            animation-delay: 0s;
+        }
+
+        .bouquet-rose:nth-child(2) {
+            left: 35%;
+            top: 35%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            z-index: 9;
+            font-size: 75px;
+            animation-delay: 0.2s;
+        }
+
+        .bouquet-rose:nth-child(3) {
+            left: 65%;
+            top: 35%;
+            transform: translate(-50%, -50%) rotate(15deg);
+            z-index: 9;
+            font-size: 78px;
+            animation-delay: 0.4s;
+        }
+
+        .bouquet-rose:nth-child(4) {
+            left: 45%;
+            top: 48%;
+            transform: translate(-50%, -50%) rotate(-8deg);
+            z-index: 8;
+            font-size: 70px;
+            animation-delay: 0.1s;
+        }
+
+        .bouquet-rose:nth-child(5) {
+            left: 55%;
+            top: 48%;
+            transform: translate(-50%, -50%) rotate(8deg);
+            z-index: 8;
+            font-size: 72px;
+            animation-delay: 0.3s;
+        }
+
+        .bouquet-rose:nth-child(6) {
+            left: 28%;
+            top: 55%;
+            transform: translate(-50%, -50%) rotate(-20deg);
+            z-index: 7;
+            font-size: 68px;
+            animation-delay: 0.5s;
+        }
+
+        .bouquet-rose:nth-child(7) {
+            left: 72%;
+            top: 55%;
+            transform: translate(-50%, -50%) rotate(20deg);
+            z-index: 7;
+            font-size: 68px;
+            animation-delay: 0.6s;
+        }
+
+        .bouquet-rose:nth-child(8) {
+            left: 40%;
+            top: 60%;
+            transform: translate(-50%, -50%) rotate(-12deg);
+            z-index: 6;
+            font-size: 65px;
+            animation-delay: 0.15s;
+        }
+
+        .bouquet-rose:nth-child(9) {
+            left: 60%;
+            top: 60%;
+            transform: translate(-50%, -50%) rotate(12deg);
+            z-index: 6;
+            font-size: 65px;
+            animation-delay: 0.35s;
+        }
+
+        /* Stems for bouquet */
+        .bouquet-stems {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 200px;
+        }
+
+        .stem {
+            position: absolute;
+            width: 5px;
+            background: linear-gradient(to bottom, #3a5a1f, #1e3010);
+            bottom: 0;
+            border-radius: 3px;
+            box-shadow:
+                inset -2px 0 4px rgba(0, 0, 0, 0.5),
+                2px 0 8px rgba(45, 80, 22, 0.4);
+        }
+
+        .stem:nth-child(1) {
+            height: 160px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .stem:nth-child(2) {
+            height: 145px;
+            left: 35%;
+            transform: translateX(-50%) rotate(-6deg);
+        }
+
+        .stem:nth-child(3) {
+            height: 150px;
+            left: 65%;
+            transform: translateX(-50%) rotate(6deg);
+        }
+
+        .stem:nth-child(4) {
+            height: 135px;
+            left: 42%;
+            transform: translateX(-50%) rotate(-4deg);
+        }
+
+        .stem:nth-child(5) {
+            height: 140px;
+            left: 58%;
+            transform: translateX(-50%) rotate(4deg);
+        }
+
+        .stem:nth-child(6) {
+            height: 125px;
+            left: 28%;
+            transform: translateX(-50%) rotate(-10deg);
+        }
+
+        .stem:nth-child(7) {
+            height: 128px;
+            left: 72%;
+            transform: translateX(-50%) rotate(10deg);
+        }
+
+        .stem:nth-child(8) {
+            height: 120px;
+            left: 38%;
+            transform: translateX(-50%) rotate(-7deg);
+        }
+
+        .stem:nth-child(9) {
+            height: 122px;
+            left: 62%;
+            transform: translateX(-50%) rotate(7deg);
+        }
+
+        /* Leaves scattered on stems */
+        .leaves-group {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 120px;
+        }
+
+        .leaf {
+            position: absolute;
+            font-size: 28px;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+        }
+
+        .leaf:nth-child(1) {
+            top: 10px;
+            left: 15%;
+            transform: rotate(-45deg);
+        }
+
+        .leaf:nth-child(2) {
+            top: 35px;
+            left: 30%;
+            transform: rotate(35deg) scaleX(-1);
+        }
+
+        .leaf:nth-child(3) {
+            top: 20px;
+            right: 20%;
+            transform: rotate(45deg);
+        }
+
+        .leaf:nth-child(4) {
+            top: 45px;
+            right: 25%;
+            transform: rotate(-35deg) scaleX(-1);
+        }
+
+        .leaf:nth-child(5) {
+            top: 60px;
+            left: 40%;
+            transform: rotate(-25deg);
+        }
+
+        .leaf:nth-child(6) {
+            top: 65px;
+            right: 35%;
+            transform: rotate(30deg);
+        }
+
+        .leaf:nth-child(7) {
+            top: 80px;
+            left: 35%;
+            transform: rotate(-15deg);
+        }
+
+        .leaf:nth-child(8) {
+            top: 75px;
+            right: 30%;
+            transform: rotate(20deg);
+        }
+
+        /* Ribbon/Wrap for bouquet */
+        .bouquet-wrap {
+            position: absolute;
+            bottom: 65px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 70px;
+            background: linear-gradient(135deg,
+                    rgba(255, 215, 0, 0.35),
+                    rgba(255, 107, 157, 0.25));
+            border: 3px solid rgba(255, 215, 0, 0.6);
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+            box-shadow:
+                0 8px 25px rgba(255, 215, 0, 0.4),
+                inset 0 3px 15px rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .bouquet-wrap::before {
+            content: '🎀';
+            filter: drop-shadow(0 5px 15px rgba(255, 215, 0, 0.5));
+        }
+
+        /* Confetti hearts */
+        .heart {
+            position: fixed;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 1000;
+            filter: drop-shadow(0 5px 15px rgba(255, 46, 99, 0.5));
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Particles background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Main container -->
+    <div class="container">
+        <div class="card" id="card">
+            <h1 class="title">✨ إلى حبيبتي ✨</h1>
+
+            <button class="love-message" id="loveBtn">
+                <span>اباذر يحبج حب مصاير</span>
+            </button>
+
+            <p class="hint">اضغطي على الرسالة… وشوفي السحر 💫</p>
+        </div>
+    </div>
+
+    <!-- Beautiful Rose Bouquet with Emojis -->
+    <div class="rose-container" id="roseContainer">
+        <!-- 9 Roses arranged in bouquet formation -->
+        <div class="bouquet-rose">🌹</div>
+        <div class="bouquet-rose">🌹</div>
+        <div class="bouquet-rose">💐</div>
+        <div class="bouquet-rose">🌹</div>
+        <div class="bouquet-rose">🌺</div>
+        <div class="bouquet-rose">🌹</div>
+        <div class="bouquet-rose">💐</div>
+        <div class="bouquet-rose">🌹</div>
+        <div class="bouquet-rose">🌺</div>
+
+        <!-- Stems -->
+        <div class="bouquet-stems">
+            <div class="stem"></div>
+            <div class="stem"></div>
+            <div class="stem"></div>
+            <div class="stem"></div>
+            <div class="stem"></div>
+            <div class="stem"></div>
+            <div class="stem"></div>
+            <div class="stem"></div>
+            <div class="stem"></div>
+        </div>
+
+        <!-- Leaves (using emoji) -->
+        <div class="leaves-group">
+            <div class="leaf">🍃</div>
+            <div class="leaf">🍃</div>
+            <div class="leaf">🍃</div>
+            <div class="leaf">🍃</div>
+            <div class="leaf">🍃</div>
+            <div class="leaf">🍃</div>
+            <div class="leaf">🍃</div>
+            <div class="leaf">🍃</div>
+        </div>
+
+        <!-- Golden Ribbon Wrap with Bow -->
+        <div class="bouquet-wrap"></div>
+    </div>
+
+    <script>
+        // Particle system
+        const particlesContainer = document.getElementById('particles');
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+
+            const size = Math.random() * 6 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.setProperty('--drift', (Math.random() - 0.5) * 200 + 'px');
+            particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+
+            particlesContainer.appendChild(particle);
+
+            setTimeout(() => particle.remove(), 25000);
+        }
+
+        // Create initial particles
+        for (let i = 0; i < 30; i++) {
+            setTimeout(createParticle, i * 200);
+        }
+
+        // Continuous particle generation
+        setInterval(createParticle, 800);
+
+        // Mouse move effect
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            document.body.style.setProperty('--mouse-x', x + '%');
+            document.body.style.setProperty('--mouse-y', y + '%');
+        });
+
+        // Card tilt effect
+        const card = document.getElementById('card');
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = (y - centerY) / 20;
+            const rotateY = (centerX - x) / 20;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+        });
+
+        // Rose bloom effect
+        const loveBtn = document.getElementById('loveBtn');
+        const roseContainer = document.getElementById('roseContainer');
+        let isAnimating = false;
+
+        loveBtn.addEventListener('click', (e) => {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            // Reset animation
+            roseContainer.classList.remove('bloom');
+            void roseContainer.offsetWidth;
+            roseContainer.classList.add('bloom');
+
+            // Create heart confetti
+            createHeartBurst(e.clientX, e.clientY);
+
+            // Create sparkles
+            createSparkles(e.clientX, e.clientY);
+
+            setTimeout(() => {
+                isAnimating = false;
+            }, 3000);
+        });
+
+        // Heart burst effect
+        function createHeartBurst(x, y) {
+            const hearts = ['💗', '💖', '💕', '💓', '💝', '🌹', '🌸'];
+            const count = 30;
+
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+
+                document.body.appendChild(heart);
+
+                const angle = (Math.PI * 2 * i) / count;
+                const velocity = 150 + Math.random() * 200;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 100;
+
+                const duration = 2000 + Math.random() * 1000;
+                const startTime = performance.now();
+
+                function animate(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                    const gravity = 300 * progress * progress;
+
+                    const currentX = x + tx * easeOut;
+                    const currentY = y + ty * easeOut + gravity;
+
+                    heart.style.left = currentX + 'px';
+                    heart.style.top = currentY + 'px';
+                    heart.style.opacity = 1 - progress;
+                    heart.style.transform = `rotate(${progress * 360}deg) scale(${1 - progress * 0.5})`;
+
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        heart.remove();
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+        }
+
+        // Sparkles effect
+        function createSparkles(x, y) {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = x + (Math.random() - 0.5) * 300 + 'px';
+                    sparkle.style.top = y + (Math.random() - 0.5) * 300 + 'px';
+
+                    document.body.appendChild(sparkle);
+
+                    const startTime = performance.now();
+                    const duration = 1000 + Math.random() * 500;
+
+                    function animate(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+
+                        sparkle.style.opacity = 1 - progress;
+                        sparkle.style.transform = `scale(${1 + progress * 2})`;
+
+                        if (progress < 1) {
+                            requestAnimationFrame(animate);
+                        } else {
+                            sparkle.remove();
+                        }
+                    }
+
+                    requestAnimationFrame(animate);
+                }, i * 20);
+            }
+        }
+    </script>
+</body>
+
+</html>
